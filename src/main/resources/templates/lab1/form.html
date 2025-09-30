@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="/lab1/common.css">
+</head>
+<body>
+<form action="/lab1/login/check" method="post">
+    <h2>Login</h2>
+    <div>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+    </div>
+    <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+    </div>
+    <button type="submit">Login</button>
+    <div th:if="${message}" class="alert" id="login-alert">
+        <span th:text="${message}"></span>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const alertBox = document.getElementById('login-alert');
+            if (alertBox) {
+                setTimeout(function () {
+                    alertBox.style.display = 'none';
+                }, 3000);
+            }
+        });
+    </script>
+
+</form>
+</body>
+</html>
